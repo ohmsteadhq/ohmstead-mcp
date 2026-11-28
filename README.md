@@ -1,5 +1,7 @@
 # Ohmstead MCP server
 
+[![ohmsteadhq/ohmstead-mcp MCP server](https://glama.ai/mcp/servers/ohmsteadhq/ohmstead-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ohmsteadhq/ohmstead-mcp)
+
 [Ohmstead](https://ohmstead.io?ref=mcp) is electrical CAD software for wiring schematics: you type the wires
 as rows, and it draws the schematic, terminal strips and PDF drawing set. This package lets Claude (and other MCP
 clients) do the typing: add parts from the Codex, wire components, run checks and fix fan-outs in your
