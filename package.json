@@ -1,6 +1,6 @@
 {
   "name": "@ohmstead/mcp",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "private": true,
   "description": "MCP server that lets AI assistants read and edit Ohmstead projects and the Codex",
   "license": "FSL-1.1-MIT",

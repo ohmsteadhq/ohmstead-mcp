@@ -7,7 +7,9 @@ as rows, and it draws the schematic, terminal strips and PDF drawing set. This p
 clients) do the typing: add parts from the Codex, wire components, run checks and fix fan-outs in your
 Ohmstead projects, as you.
 
-You need an Ohmstead account: download the app and sign in with your email. Pro and Student get every tool. Free accounts can read projects, search the Codex and run checks
+You need an Ohmstead account: download the app and sign in with your email. Every plan gets every
+tool. On Free you can have 3 projects, and your assistant can build each one up to 25
+components and 50 wires; Pro, Student and team projects have no cap
 ([plans](https://ohmstead.io/?ref=mcp#pricing)).
 
 ## Why it's different
@@ -61,13 +63,14 @@ Company or on-prem server: `npx -y ohmstead login --server https://… --key <an
 
 | Area | Tools |
 |---|---|
-| Projects | `list_projects`, `get_project`, `create_project`, `update_project`, `import_wiring_list`, `export_project_file`, `import_project_file` |
-| Components | `add_components`, `update_components`, `remove_components`, `add_subsystem`, `update_subsystem`, `remove_subsystem` |
+| Projects | `whoami`, `list_projects`, `get_project`, `create_project`, `update_project`, `import_wiring_list`, `export_project_file`, `import_project_file`, `export_io_points`, `export_twins` |
+| Components | `add_components`, `update_components`, `remove_components`, `add_subsystem`, `update_subsystem`, `split_subsystem`, `remove_subsystem` |
 | Layout and pages | `layout_view`, `set_block_positions`, `clear_block_positions`, `add_page`, `update_page`, `remove_page` |
-| Wires and cables | `add_connections`, `update_connection`, `remove_connections`, `add_cable`, `update_cable`, `remove_cable` |
-| Terminal strips | `add_terminal_strip`, `fix_fanouts`, `optimize_strips`, `split_strips`, `set_strip_blocks`, `set_strip_parts` |
+| Wires and cables | `add_connections`, `update_connection`, `remove_connections`, `add_cable`, `update_cable`, `remove_cable`, `update_bundle`, `update_harness`, `mate_connectors`, `unmate_connectors`, `get_pinouts`, `assign_gland` |
+| Terminal strips | `add_terminal_strip`, `add_splice`, `fix_fanouts`, `optimize_strips`, `split_strips`, `set_strip_blocks`, `set_strip_parts` |
 | P&ID | `add_pid_items`, `update_pid_items`, `add_process_lines`, `link_instrument`, `remove_pid_items`, `remove_process_lines`, `list_pid_symbols`, `add_pid_sheet`, `update_pid_sheet`, `remove_pid_sheet` |
-| Checks | `validate_project`, `allow_multiple_wires` |
+| Checks | `validate_project`, `explain_sizing`, `allow_multiple_wires`, `get_bom` |
+| Reviews | `list_reviews`, `get_review`, `set_review_mark`, `clear_review_mark` |
 | Codex (parts library) | `search_codex`, `save_part`, `add_part_terminals`, `fork_part`, `list_signal_types`, `save_signal_type`, `list_manufacturers` |
 
 Everything runs under your account's permissions, the same as the app. It reads and edits; it never deletes
@@ -75,7 +78,7 @@ projects or Codex parts.
 
 ## Source
 
-`src/` is the server: `stdio.ts` starts it, `tools.ts` defines every tool, `ohmstead.ts` reads and writes
+`src/` is the server: `stdio.ts` starts it, `tools.ts` and `tools/` define every tool, `ohmstead.ts` reads and writes
 projects and the Codex through Supabase as the signed-in user, and `auth.ts` / `config.ts` handle sign-in.
 The drawing, sizing and checking engine is shared with the Ohmstead app and ships bundled inside the
 [`ohmstead`](https://www.npmjs.com/package/ohmstead) npm package (`build.mjs` makes that bundle). The
