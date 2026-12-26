@@ -15,8 +15,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { clearSession, makeClient, sessionFile, signedInClient } from "./auth.js";
 import { desktopBackend, forgetBackend, loadConfig, saveBackend } from "./config.js";
 import { INSTRUCTIONS, registerTools } from "./tools.js";
-
-const VERSION = "0.1.4";
+import { VERSION } from "./version.js";
 
 const arg = (name: string) => {
   const i = process.argv.indexOf(name);

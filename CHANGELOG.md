@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 (2026-12-25)
+
+- Requests to Ohmstead name the MCP version (`X-Client-Info: ohmstead-mcp/0.1.5`, with the transport and Node
+  version), so old versions still in use can be spotted.
+
 ## 0.1.4 (2026-12-22)
 
 - Every tool now works on the Free plan: 3 projects, and your assistant can build each one up to 25 components

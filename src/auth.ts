@@ -7,6 +7,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync }
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { HOME_DIR, type Config } from "./config.js";
+import { clientHeaders } from "./version.js";
 
 const DIR = HOME_DIR;
 
@@ -41,6 +42,7 @@ function fileStorage(path: string) {
 
 export function makeClient(cfg: Config): SupabaseClient {
   return createClient(cfg.url, cfg.anonKey, {
+    global: { headers: clientHeaders("stdio") },
     auth: {
       storage: fileStorage(sessionFile(cfg)),
       // Key inside the session file. Pre-rename name; changing it would sign everyone out.
